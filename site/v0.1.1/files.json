@@ -1,0 +1,24 @@
+{
+ "version": "v0.1.1",
+ "licence": "Apache-2.0",
+ "source": [
+  "https://github.com/the-cyber-boardroom/SGraph-AI__Tools at a905a5cae8498d3f104234353b229c4c5c0af6e5, Narrated Review v0.1.6"
+ ],
+ "sha256": {
+  "app/float.js": "ed4307e9089a618eaab4f8943a1361aa9d19975eaf9e458c24e4c4ed687000e4",
+  "app/main.js": "87b67933f359342e839d9118e68150c84f199ba86a9ae1610c634d4db4a077f0",
+  "app/menu.js": "9701d81acb68e6de12831dcd183db9f73691f642263d572946381dec1ef04f94",
+  "app/pcm-worklet.js": "a1a200870b361e9d95b5423ed5e2e709a44530d28e73640aa62a5fa5e941c36f",
+  "app/review.css": "6cfd4bc36fb44490a00a72b5707cf587aad7d2641ff262045646753f6e956fa2",
+  "app/store.js": "e96fd8168ae47350fc983dfbc48647aefaf3285c7858a0b59e62c7866c3c6035",
+  "app/theme.css": "d479a7d1d5c49c30b03bc3ffeb3ee3f16bbcf0430505e78c2eccb32ec8d34696",
+  "engine/document.js": "f78a721d29cdd3d43d667414daad7b550f19c72ebb1a84212a62681ef385a2d5",
+  "engine/film.js": "f31b7b7a44662d1f726c60e71f6d87cb67dc18b4fb980cd8e9bb4ef7236b337f",
+  "engine/live-vad.js": "d5ca48f38a3258a1cfaedd96c86b2f08d61411ba339ba0aaf3f96c314eff8a8c",
+  "engine/live.js": "6b19c93d2e8d77b08b18213a1cc919c1144b4dec61155db85b7c341afea1fdd0",
+  "engine/review.js": "78865f47ad4575fee930f9e33a3fef1fd7b2b6922f59d34cfb3445653dac8ef4",
+  "engine/sound.js": "fbd35e122ccb8b850caf9cf389a835b551b376898bd0a9a7f8d6a2dd3ef543cb",
+  "engine/zip.js": "041d2a8a67a5f193b21290eaece9e5b9abe7fee9a4ee553f3e41a1acc1f02559",
+  "index.html": "57078683523140b488915d592305b76bf2077a6ba4ff87edeb27bc7b30766085"
+ }
+}

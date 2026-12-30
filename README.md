@@ -3,6 +3,7 @@ narrated-review.tool.sovereignweb.site: Talk through a screen and press a key at
 
 ## Versions
 
+- **[v0.1.1](https://narrated-review.tool.sovereignweb.site/v0.1.1/)**: a small window with "Next" that stays on top of the others, in browsers that have Document Picture-in-Picture (Chrome and Edge). The start page says how long the pictures stay.
 - **[v0.1.0](https://narrated-review.tool.sovereignweb.site/v0.1.0/)**: a shared screen or a film becomes a list of moments, each with its picture and its sound. The person can type the words, change the order, and save it as a ZIP or as one page. It sends nothing: its policy lets no connection out.
 
 `site/v<version>/` is never changed after its first commit: the build compares it with that commit and with its `files.json`. A correction is a new version, made as a copy; `node tools/files-json.mjs <version>` writes its list.

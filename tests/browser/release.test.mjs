@@ -1,5 +1,5 @@
 /* release.test.mjs: the Narrated Review in a real browser, with a screen, a voice and a film that the test makes itself.
- *   [VERSION=v0.1.0] [LIVE=https://narrated-review.tool.sovereignweb.site] node --test tests/browser/release.test.mjs */
+ *   [VERSION=v0.1.1] [LIVE=https://narrated-review.tool.sovereignweb.site] node --test tests/browser/release.test.mjs */
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -9,7 +9,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { serve } from './serve.mjs'
 
-const VERSION = process.env.VERSION ?? 'v0.1.0', ROOT = path.resolve(import.meta.dirname, '../../site'); let browser, server, base, dir
+const VERSION = process.env.VERSION ?? 'v0.1.1', ROOT = path.resolve(import.meta.dirname, '../../site'); let browser, server, base, dir
 before(async () => {
     const { chromium } = await import('playwright').catch(() => import(path.join(execFileSync('npm', ['root', '-g']).toString().trim(), 'playwright/index.mjs')))
     if (process.env.LIVE) base = `${process.env.LIVE.replace(/\/$/, '')}/${VERSION}`; else { server = await serve(ROOT); base = `http://localhost:${server.address().port}/${VERSION}` }
@@ -97,6 +97,13 @@ test('what is not there is said, and nothing starts: no screen, no microphone, a
 })
 test('the browser stops the sharing: the review is finished, and not lost', async () => {
     const { context, page, seen } = await visit(); await page.click('#begin'); await page.waitForSelector('#next'); await say(page); await page.evaluate(() => { tracks[0].stop(); tracks[0].dispatchEvent(new Event('ended')) }); await page.waitForSelector('.moment'); assert.equal(await page.locator('.moment').count(), 1); assert.ok(await page.evaluate(() => tracks.every(t => t.readyState === 'ended'))); await good(page, seen); await context.close()
+})
+test('the small window on top: Next, a key and Finish work in it, it has no other address, and it goes at the end', { skip: VERSION === 'v0.1.0' }, async () => {
+    const { context, page, seen } = await visit(); await page.click('#begin'); await page.waitForSelector('#next'); assert.ok(await page.locator('#float').isVisible(), 'this browser has it'); await say(page); await page.click('#float'); await page.waitForFunction(() => documentPictureInPicture.window?.document.getElementById('next'))
+    const inside = f => page.evaluate(f); await page.waitForTimeout(500); assert.deepEqual(await inside(() => { const w = documentPictureInPicture.window, b = w.document.getElementById('next'), r = b.getBoundingClientRect(); return [w.getComputedStyle(b).borderRadius, r.height > 60, w.document.documentElement.scrollWidth <= w.innerWidth, w.document.documentElement.scrollHeight <= w.innerHeight] }), ['20px', true, true, true])
+    await page.evaluate(() => scene(1)); await inside(() => documentPictureInPicture.window.document.getElementById('next').click()); await page.waitForTimeout(900); await page.evaluate(() => scene(2)); await inside(() => { const w = documentPictureInPicture.window; w.document.getElementById('next').dispatchEvent(new w.KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true })) }); await page.waitForTimeout(900)
+    assert.match(await inside(() => documentPictureInPicture.window.document.body.textContent), /REC.*00:0\d.*Moment 3/); assert.equal(await page.textContent('#count'), 'Moment 3'); await inside(() => documentPictureInPicture.window.document.getElementById('finish').click()); await page.waitForSelector('.moment')
+    assert.deepEqual(await colours(page), RIGHT.slice(0, 3)); assert.equal(await inside(() => documentPictureInPicture.window), null); assert.deepEqual(seen.out.filter(u => new URL(u).origin !== new URL(base).origin), []); await good(page, seen); await context.close()
 })
 test('no request leaves this site, and the policy of the page allows none', async () => {
     const { context, page, seen } = await visit(); await five(page); const own = new URL(base).origin; assert.deepEqual(seen.out.filter(u => new URL(u).origin !== own), [])
